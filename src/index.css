@@ -1,0 +1,452 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Serif:wght@300;400;500&family=Anton&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  --void-black: #0A0A0A;
+  --void-white: #F5F5F7;
+  --void-gray: rgba(245, 245, 247, 0.64);
+  --void-line: rgba(245, 245, 247, 0.12);
+  --void-line-strong: rgba(245, 245, 247, 0.24);
+  --red: #E50914;
+  --tiffany: #0ABAB5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--void-black);
+  color: var(--void-white);
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== CAROUSEL ROOT ===== */
+.carousel-root {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: var(--void-black);
+}
+
+/* ===== PROGRESS BAR ===== */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 3px;
+  padding: 0 2px;
+  z-index: 50;
+  height: 3px;
+}
+
+.progress-segment {
+  flex: 1;
+  height: 3px;
+  background: rgba(245, 245, 247, 0.15);
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  padding: 0;
+}
+
+.progress-segment.active {
+  background: var(--red);
+}
+
+.progress-segment.passed {
+  background: rgba(229, 9, 20, 0.5);
+}
+
+/* ===== SLIDE COUNTER ===== */
+.slide-counter {
+  position: fixed;
+  bottom: 24px;
+  right: 28px;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: rgba(245, 245, 247, 0.35);
+  z-index: 50;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== NAVIGATION ARROWS ===== */
+.nav-arrow {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(245, 245, 247, 0.15);
+  background: rgba(10, 10, 10, 0.7);
+  backdrop-filter: blur(8px);
+  color: rgba(245, 245, 247, 0.6);
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+  z-index: 50;
+  transition: all 0.2s ease;
+}
+
+.nav-arrow:hover {
+  border-color: var(--red);
+  color: var(--void-white);
+  background: rgba(229, 9, 20, 0.15);
+}
+
+.nav-left {
+  left: 20px;
+}
+
+.nav-right {
+  right: 20px;
+}
+
+/* ===== CLICK ZONES ===== */
+.click-zone {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 15%;
+  z-index: 10;
+  cursor: pointer;
+}
+
+.click-left {
+  left: 0;
+}
+
+.click-right {
+  right: 0;
+}
+
+/* ===== SLIDE WRAP ===== */
+.slide-wrap {
+  width: 100%;
+  height: 100vh;
+  position: absolute;
+  inset: 0;
+}
+
+.slide {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 80px;
+  position: relative;
+}
+
+/* ===== SHARED ===== */
+.slide-kicker {
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 24px;
+}
+
+/* ===== COVER SLIDE ===== */
+.slide-cover {
+  background:
+    radial-gradient(ellipse at 20% 80%, rgba(229, 9, 20, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(10, 186, 181, 0.04) 0%, transparent 40%),
+    var(--void-black);
+}
+
+.cover-inner {
+  max-width: 900px;
+  text-align: left;
+}
+
+.cover-title {
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: clamp(48px, 8vw, 110px);
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0;
+  color: var(--void-white);
+}
+
+.cover-accent-line {
+  width: 80px;
+  height: 4px;
+  background: var(--red);
+  margin-top: 32px;
+}
+
+.cover-swipe {
+  margin-top: 40px;
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  color: rgba(245, 245, 247, 0.3);
+  text-transform: uppercase;
+}
+
+/* ===== INTRO SLIDE ===== */
+.slide-intro {
+  background: var(--void-black);
+}
+
+.intro-inner {
+  max-width: 800px;
+  text-align: center;
+}
+
+.intro-title {
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.intro-divider {
+  width: 60px;
+  height: 3px;
+  background: var(--red);
+  margin: 24px auto;
+}
+
+.intro-subtitle {
+  font-family: 'IBM Plex Serif', ui-serif, Georgia, serif;
+  font-size: clamp(16px, 2vw, 22px);
+  color: var(--void-gray);
+  line-height: 1.5;
+  margin-bottom: 48px;
+}
+
+.intro-table-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid var(--void-line);
+  border-bottom: 1px solid var(--void-line);
+}
+
+.table-cell {
+  padding: 12px 20px;
+  border: 1px solid var(--void-line-strong);
+}
+
+.cell-label {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 247, 0.7);
+}
+
+.table-arrow {
+  color: var(--red);
+  font-size: 18px;
+  font-weight: 300;
+}
+
+/* ===== PROMPT SLIDES ===== */
+.slide-prompt {
+  background: var(--void-black);
+  align-items: flex-start;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.prompt-inner {
+  max-width: 760px;
+  width: 100%;
+}
+
+.prompt-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.prompt-number {
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: 56px;
+  letter-spacing: 0.04em;
+  color: var(--red);
+  line-height: 1;
+}
+
+.prompt-task {
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 247, 0.4);
+}
+
+.prompt-title {
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.0;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin: 0 0 24px;
+}
+
+.prompt-box {
+  border: 1px solid var(--void-line-strong);
+  background: rgba(245, 245, 247, 0.02);
+  overflow: hidden;
+}
+
+.prompt-box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--void-line);
+  background: rgba(229, 9, 20, 0.06);
+}
+
+.prompt-label {
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.prompt-copy-hint {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 247, 0.25);
+}
+
+.prompt-text {
+  font-family: 'IBM Plex Serif', ui-serif, Georgia, serif;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(245, 245, 247, 0.82);
+  padding: 18px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  margin: 0;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+
+.prompt-text::-webkit-scrollbar {
+  width: 4px;
+}
+
+.prompt-text::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.prompt-text::-webkit-scrollbar-thumb {
+  background: rgba(245, 245, 247, 0.15);
+  border-radius: 2px;
+}
+
+.prompt-result {
+  margin-top: 20px;
+  padding: 14px 18px;
+  border: 1px solid rgba(10, 186, 181, 0.2);
+  background: rgba(10, 186, 181, 0.04);
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tiffany);
+}
+
+/* ===== CLOSING SLIDE ===== */
+.slide-closing {
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(229, 9, 20, 0.06) 0%, transparent 60%),
+    var(--void-black);
+}
+
+.closing-inner {
+  max-width: 900px;
+  text-align: center;
+}
+
+.closing-title {
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: clamp(32px, 5vw, 64px);
+  line-height: 1.0;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin: 0 0 24px;
+}
+
+.closing-subtitle {
+  font-family: 'IBM Plex Serif', ui-serif, Georgia, serif;
+  font-size: clamp(18px, 2.5vw, 28px);
+  color: var(--void-gray);
+  line-height: 1.4;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.closing-divider {
+  width: 60px;
+  height: 3px;
+  background: var(--red);
+  margin: 32px auto;
+}
+
+.closing-tag {
+  font-size: 16px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--tiffany);
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  .slide {
+    padding: 48px 28px;
+  }
+
+  .slide-prompt {
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+
+  .nav-arrow {
+    display: none;
+  }
+
+  .click-zone {
+    width: 25%;
+  }
+
+  .prompt-number {
+    font-size: 40px;
+  }
+
+  .prompt-text {
+    font-size: 13px;
+    max-height: 50vh;
+  }
+
+  .cover-title {
+    font-size: clamp(36px, 10vw, 64px);
+  }
+
+  .slide-counter {
+    bottom: 16px;
+    right: 16px;
+  }
+}
